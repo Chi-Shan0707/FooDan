@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start-serve:dev",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev"], //可以这样指定端口：["dev", "--port", "5173"]
+    },
+    {
+      "label": "stop-serve:dev",
+      "type": "shell",
+      // lsof -是-> Mac/linux下的命令
+      "command": "lsof",
+      // 这里的5173，就是--port指定的端口，不指定默认是5173
+      "args": ["-ti:5173", "|", "xargs", "kill", "-9"]
+    }
+  ]
+}
+

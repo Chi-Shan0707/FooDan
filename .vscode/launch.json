@@ -1,0 +1,22 @@
+{
+  // VSCode 调试：联动启动/停止。服务进程结束时自动关闭浏览器调试。
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "Launch Chrome",
+      "type": "chrome",
+      "request": "launch",
+      // vite服务默认端口是 5173
+      "url": "http://localhost:5173/",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "smartStep": true,
+      // 启动调试前的钩子
+      "preLaunchTask": "start-serve:dev",
+      // 调试结束后的钩子
+      "postDebugTask": "stop-serve:dev"
+    }
+  ]
+}
+
